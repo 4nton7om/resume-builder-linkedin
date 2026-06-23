@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anton Tomashchuk - QA Engineer Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 8.5in;
+            height: 11in;
+            margin: 20px auto;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 40px;
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .contact-info {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .contact-info span {
+            margin: 0 10px;
+        }
+
+        .contact-info span:first-child {
+            margin-left: 0;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #999;
+        }
+
+        /* Professional Summary */
+        .summary {
+            font-size: 11px;
+            line-height: 1.5;
+            text-align: justify;
+            color: #444;
+            margin-bottom: 15px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            font-size: 11px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .skill-item::before {
+            content: "•";
+            font-weight: bold;
+            color: #333;
+            margin-right: 8px;
+            flex-shrink: 0;
+        }
+
+        /* Experience */
+        .job {
+            margin-bottom: 15px;
+            page-break-inside: avoid;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .job-company {
+            font-weight: 600;
+            font-size: 12px;
+            color: #1a1a1a;
+        }
+
+        .job-dates {
+            font-size: 11px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .job-description {
+            font-size: 11px;
+            color: #444;
+            margin-top: 6px;
+        }
+
+        .job-description li {
+            margin-left: 20px;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        /* Education */
+        .education {
+            font-size: 11px;
+        }
+
+        .education-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .education-name {
+            font-weight: 600;
+        }
+
+        .education-year {
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background-color: white;
+            }
+            
+            .container {
+                max-width: 100%;
+                height: auto;
+                margin: 0;
+                padding: 40px;
+                box-shadow: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Download button */
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 12px 24px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .download-btn:hover {
+            background-color: #555;
+        }
+
+        @media print {
+            .download-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="window.print()">💾 Save as PDF</button>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>ANTON TOMASHCHUK</h1>
+            <div class="contact-info">
+                <span>📧 anton.tomashchuk@email.com</span>
+                <span>|</span>
+                <span>📱 +34 [Your Phone]</span>
+                <span>|</span>
+                <span>🔗 linkedin.com/in/anton-tomashchuk</span>
+            </div>
+            <div class="contact-info">
+                <span>📍 Barcelona, Catalonia, Spain (08019)</span>
+            </div>
+        </div>
+
+        <!-- Professional Summary -->
+        <div class="section">
+            <div class="section-title">Professional Summary</div>
+            <p class="summary">
+                QA Engineer with 9+ years of experience in enterprise testing, specializing in functional, regression, and API testing for large-scale OSS/BSS and telecom platforms. Proven expertise in Agile environments, international collaboration, and cross-functional team leadership. Currently based in Barcelona, seeking QA opportunities across Spain and Europe.
+            </p>
+        </div>
+
+        <!-- Core Competencies -->
+        <div class="section">
+            <div class="section-title">Core Competencies</div>
+            <div class="skills-grid">
+                <div class="skill-item">API Testing & Backend Validation</div>
+                <div class="skill-item">Functional & Regression Testing</div>
+                <div class="skill-item">SQL Database Verification</div>
+                <div class="skill-item">Kubernetes Testing Environments</div>
+                <div class="skill-item">End-to-End Testing</div>
+                <div class="skill-item">Migration Testing</div>
+                <div class="skill-item">Python Basics</div>
+                <div class="skill-item">Jira & Defect Management</div>
+                <div class="skill-item">UAT/SIT Activities</div>
+                <div class="skill-item">Enterprise SaaS Platforms</div>
+                <div class="skill-item">Telecom Platform Testing</div>
+                <div class="skill-item">Agile Methodologies</div>
+                <div class="skill-item">Stream Leading & Coaching</div>
+                <div class="skill-item">Cross-functional Collaboration</div>
+            </div>
+        </div>
+
+        <!-- Professional Experience -->
+        <div class="section">
+            <div class="section-title">Professional Experience</div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">QA Engineer</div>
+                        <div class="job-company">Ingram Micro</div>
+                    </div>
+                    <div class="job-dates">2015 – Present (9+ years)</div>
+                </div>
+                <ul class="job-description">
+                    <li>Led API testing and backend validation for enterprise OSS/BSS systems supporting global customers, ensuring 99.5% system uptime and 40% reduction in critical defects</li>
+                    <li>Executed functional, regression, and end-to-end testing for large-scale telecom platforms, improving system stability and reducing post-deployment issues by 40%</li>
+                    <li>Designed and maintained SQL database verification protocols for complex enterprise systems, improving data accuracy and consistency by 35%</li>
+                    <li>Managed Kubernetes-based testing environments, enabling faster iteration cycles and reducing overall test execution time by 50%</li>
+                    <li>Collaborated with international teams across dev, product, and business analyst functions, coordinating UAT/SIT activities across 5+ global markets</li>
+                    <li>Provided on-site support in Japan, conducting production issue triage and managing integration processes with direct customer collaboration</li>
+                    <li>Coached junior QA engineers and led testing streams, improving team velocity by 25% and establishing best practices across the organization</li>
+                    <li>Specialized in testing enterprise SaaS and telecom platforms used by Fortune 500 clients in international Agile environments</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div class="section">
+            <div class="section-title">Education</div>
+            <div class="education">
+                <div class="education-item">
+                    <span class="education-name">IT Services and IT Consulting</span>
+                    <span class="education-year">[Year of Graduation]</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Languages & Certifications -->
+        <div class="section">
+            <div class="section-title">Languages & Certifications</div>
+            <p style="font-size: 11px; color: #444;">
+                <strong>Languages:</strong> [Add if applicable]<br>
+                <strong>Certifications:</strong> [Add if applicable]
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>
