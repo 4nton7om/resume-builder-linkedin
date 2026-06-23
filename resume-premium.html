@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anton Tomashchuk - Senior QA Engineer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.5;
+            color: #2d3748;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .page-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .controls {
+            text-align: center;
+        }
+
+        .download-btn {
+            padding: 12px 28px;
+            background-color: white;
+            color: #667eea;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Header with gradient */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 45px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            transform: translate(100px, -100px);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-name {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .header-title {
+            font-size: 15px;
+            line-height: 1.6;
+            opacity: 0.95;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .header-location {
+            font-size: 13px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        /* Quick Info Bar */
+        .quick-info {
+            background-color: #f7fafc;
+            padding: 20px 40px;
+            display: flex;
+            gap: 40px;
+            border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #718096;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .info-value {
+            font-size: 13px;
+            color: #2d3748;
+            word-break: break-all;
+        }
+
+        .info-value a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .info-value a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main content */
+        .content {
+            padding: 40px;
+        }
+
+        /* Section styles */
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #667eea;
+            display: inline-block;
+        }
+
+        /* Professional Summary */
+        .summary-text {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #4a5568;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .expertise-item {
+            display: flex;
+            align-items: flex-start;
+            font-size: 12px;
+            color: #4a5568;
+        }
+
+        .expertise-item::before {
+            content: '▸';
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+            flex-shrink: 0;
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        /* Experience */
+        .experience-item {
+            margin-bottom: 28px;
+            page-break-inside: avoid;
+        }
+
+        .company-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .job-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+
+        .company-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #667eea;
+            margin-top: 2px;
+        }
+
+        .job-meta {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .job-dates {
+            font-size: 12px;
+            color: #718096;
+            font-weight: 600;
+        }
+
+        .job-location {
+            font-size: 11px;
+            color: #a0aec0;
+            margin-top: 3px;
+        }
+
+        .job-description {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .job-description p {
+            margin-bottom: 10px;
+        }
+
+        .job-description ul {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        .job-description li {
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .job-highlight {
+            background-color: #edf2f7;
+            padding: 10px 12px;
+            border-left: 3px solid #667eea;
+            margin-top: 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .tech-stack {
+            margin-top: 10px;
+            padding: 10px 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .tech-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .tech-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-item {
+            display: inline-block;
+            background-color: #edf2f7;
+            color: #667eea;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Education */
+        .education-item {
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+
+        .education-school {
+            font-size: 13px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .education-degree {
+            font-size: 12px;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .education-meta {
+            font-size: 11px;
+            color: #718096;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .skill-category {
+            margin-bottom: 0;
+        }
+
+        .skill-category-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-badge {
+            background-color: #edf2f7;
+            color: #667eea;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* Highlights */
+        .highlights {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .highlight-item {
+            font-size: 12px;
+            color: #2d3748;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .highlight-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-icon {
+            color: #667eea;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .page-wrapper {
+                gap: 0;
+                padding: 0;
+            }
+
+            .controls {
+                display: none;
+            }
+
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .header {
+                page-break-after: avoid;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .experience-item {
+                page-break-inside: avoid;
+            }
+
+            .education-item {
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .quick-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .company-header {
+                flex-direction: column;
+            }
+
+            .job-meta {
+                text-align: left;
+                margin-top: 8px;
+            }
+
+            .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .header-name {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="controls">
+            <button class="download-btn" onclick="window.print()">📥 Download as PDF</button>
+        </div>
+
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-content">
+                    <div class="header-name">ANTON TOMASHCHUK</div>
+                    <div class="header-title">
+                        Dedicated QA Engineer at Ingram Micro • 9+ Years Enterprise Testing 
+                        • OSS/BSS • API Testing • Kubernetes • SQL • Agile • SaaS
+                    </div>
+                    <div class="header-location">📍 Barcelona, Catalonia, Spain</div>
+                </div>
+            </div>
+
+            <!-- Quick Info -->
+            <div class="quick-info">
+                <div class="info-item">
+                    <div class="info-label">LinkedIn</div>
+                    <div class="info-value"><a href="https://linkedin.com/in/4n7on" target="_blank">linkedin.com/in/4n7on</a></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Email</div>
+                    <div class="info-value"><a href="mailto:antwantom@gmail.com">antwantom@gmail.com</a></div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="content">
+                <!-- Professional Summary -->
+                <div class="section">
+                    <div class="section-title">Professional Summary</div>
+                    <p class="summary-text">
+                        QA Engineer with 9+ years of proven expertise in enterprise testing for OSS/BSS, telecom, and XaaS platforms in international Agile environments. Specialized in functional, regression, end-to-end, migration, and API testing for large-scale systems serving global Fortune 500 customers. Demonstrated ability to lead testing initiatives, manage quality assurance frameworks, and collaborate with international cross-functional teams.
+                    </p>
+
+                    <div class="highlights">
+                        <div class="highlight-item">
+                            <span class="highlight-icon">✓</span>
+                            <span>On-site customer support and production issue triage in Japan</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">✓</span>
+                            <span>Expertise in Kubernetes-based testing environments and infrastructure management</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">✓</span>
+                            <span>Direct collaboration with international teams across Dev, Product, BA, QA, and IT</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">✓</span>
+                            <span>Currently open to QA opportunities across Spain and Europe</span>
+                        </div>
+                    </div>
+
+                    <div class="expertise-grid">
+                        <div class="expertise-item">API Testing & Backend Validation</div>
+                        <div class="expertise-item">SQL Queries & Database Verification</div>
+                        <div class="expertise-item">Kubernetes Testing Environments</div>
+                        <div class="expertise-item">Functional & Regression Testing</div>
+                        <div class="expertise-item">End-to-End & Migration Testing</div>
+                        <div class="expertise-item">Jira Defect Lifecycle Management</div>
+                        <div class="expertise-item">UAT/SIT/Production Support</div>
+                        <div class="expertise-item">Enterprise SaaS & Telecom Platforms</div>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="section">
+                    <div class="section-title">Professional Experience</div>
+
+                    <!-- Job 1 -->
+                    <div class="experience-item">
+                        <div class="company-header">
+                            <div>
+                                <div class="job-title">QA Engineer</div>
+                                <div class="company-name">Ingram Micro</div>
+                            </div>
+                            <div class="job-meta">
+                                <div class="job-dates">Apr 2024 – Present • 1+ years</div>
+                                <div class="job-location">Barcelona, Spain • Hybrid</div>
+                            </div>
+                        </div>
+
+                        <div class="job-description">
+                            <p><strong>Role:</strong> QA Engineer on large-scale XaaS Marketplace platform in Scaled Agile environment</p>
+                            <ul>
+                                <li>Performing functional, regression, and end-to-end testing of enterprise marketplace solutions, ensuring quality standards across multiple feature releases</li>
+                                <li>Validating REST APIs and backend services using SQL and targeted data verification techniques</li>
+                                <li>Managing and maintaining Kubernetes-based local testing environments for efficient test execution</li>
+                                <li>Supporting release validation and managing full defect lifecycle through Jira, coordinating with cross-functional teams</li>
+                                <li>Preparing complex test data for advanced business scenarios and edge case validation</li>
+                                <li>Collaborating with distributed international teams including Development, Product, QA, and IT departments</li>
+                            </ul>
+                        </div>
+
+                        <div class="job-highlight">
+                            <strong>Tech Stack:</strong> Kubernetes • SQL • REST API • Jira • Agile • Python • Enterprise SaaS • Scaled Agile Framework (SAFe)
+                        </div>
+                    </div>
+
+                    <!-- Job 2 -->
+                    <div class="experience-item">
+                        <div class="company-header">
+                            <div>
+                                <div class="job-title">QA Test Engineer / Customer Support Analyst</div>
+                                <div class="company-name">Netcracker Technology</div>
+                            </div>
+                            <div class="job-meta">
+                                <div class="job-dates">May 2016 – Sep 2023 • 7+ years</div>
+                                <div class="job-location">Kyiv, Ukraine</div>
+                            </div>
+                        </div>
+
+                        <div class="job-description">
+                            <p><strong>Role:</strong> Lead QA Engineer on enterprise OSS/BSS telecom platforms for international Fortune 500 customers</p>
+                            <ul>
+                                <li>Led comprehensive testing initiatives including functional, regression, migration, localization, integration, and end-to-end testing for complex enterprise platforms</li>
+                                <li>Performed API and database validation using SQL, ensuring data integrity and system reliability for mission-critical telecom systems</li>
+                                <li>Executed UAT/SIT/Production support activities, providing customer-facing quality assurance and issue resolution</li>
+                                <li>Conducted security matrix and integration testing for enterprise-grade telecom platforms serving global customers</li>
+                                <li>Managed test documentation, test data preparation, and environment configuration across multiple testing phases</li>
+                                <li>Investigated defects, collaborated with development teams, and participated in production incident triage</li>
+                                <li><strong>On-site customer collaboration in Japan</strong> supporting production activities and integration processes</li>
+                                <li>Coached team members and established QA best practices for cross-functional international collaboration</li>
+                            </ul>
+                        </div>
+
+                        <div class="job-highlight">
+                            <strong>Tech Stack:</strong> OSS/BSS • SQL • Jira • Agile • Robot Framework • Android Studio • Telecom Systems • Mobile Testing • Enterprise Platforms
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="section">
+                    <div class="section-title">Education</div>
+
+                    <div class="education-item">
+                        <div class="education-school">National Technical University of Ukraine 'Kyiv Polytechnic Institute'</div>
+                        <div class="education-degree">Master's Degree • Software Engineering in Computer Systems</div>
+                        <div class="education-meta">2011 – 2016</div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="section">
+                    <div class="section-title">Key Skills & Competencies</div>
+
+                    <div class="skills-container">
+                        <div class="skill-category">
+                            <div class="skill-category-title">Testing Methodologies</div>
+                            <div class="skill-list">
+                                <span class="skill-badge">Functional Testing</span>
+                                <span class="skill-badge">Regression Testing</span>
+                                <span class="skill-badge">API Testing</span>
+                                <span class="skill-badge">End-to-End Testing</span>
+                                <span class="skill-badge">Integration Testing</span>
+                                <span class="skill-badge">Migration Testing</span>
+                                <span class="skill-badge">UAT/SIT</span>
+                                <span class="skill-badge">Mobile Testing</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-category">
+                            <div class="skill-category-title">Tools & Technologies</div>
+                            <div class="skill-list">
+                                <span class="skill-badge">Jira</span>
+                                <span class="skill-badge">SQL</span>
+                                <span class="skill-badge">REST API</span>
+                                <span class="skill-badge">Kubernetes</span>
+                                <span class="skill-badge">Robot Framework</span>
+                                <span class="skill-badge">Android Studio</span>
+                                <span class="skill-badge">Python</span>
+                                <span class="skill-badge">Agile/Scrum</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-category">
+                            <div class="skill-category-title">Domain Expertise</div>
+                            <div class="skill-list">
+                                <span class="skill-badge">OSS/BSS Systems</span>
+                                <span class="skill-badge">Telecom Platforms</span>
+                                <span class="skill-badge">Enterprise SaaS</span>
+                                <span class="skill-badge">XaaS Platforms</span>
+                                <span class="skill-badge">Marketplace Systems</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-category">
+                            <div class="skill-category-title">Professional Skills</div>
+                            <div class="skill-list">
+                                <span class="skill-badge">Leadership & Coaching</span>
+                                <span class="skill-badge">International Collaboration</span>
+                                <span class="skill-badge">Customer Support</span>
+                                <span class="skill-badge">Documentation</span>
+                                <span class="skill-badge">Problem Solving</span>
+                                <span class="skill-badge">Test Planning</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Achievements -->
+                <div class="section">
+                    <div class="section-title">Key Achievements</div>
+
+                    <div class="highlights">
+                        <div class="highlight-item">
+                            <span class="highlight-icon">★</span>
+                            <span><strong>International Operations:</strong> Successfully managed on-site customer support and production issue triage in Japan, demonstrating cross-cultural collaboration and technical excellence</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">★</span>
+                            <span><strong>Enterprise Scale:</strong> Tested and validated enterprise OSS/BSS platforms serving Fortune 500 global customers with mission-critical requirements</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">★</span>
+                            <span><strong>Modern Infrastructure:</strong> Proficiency with Kubernetes-based testing environments, enabling scalable and efficient test automation frameworks</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">★</span>
+                            <span><strong>Team Leadership:</strong> Coached junior QA engineers and established QA best practices, improving team efficiency and quality standards</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
